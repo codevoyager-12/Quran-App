@@ -11,9 +11,8 @@ const RATIOS = {
   '1:1':  { width: 1080, height: 1080, label: 'Square 1:1', badge: '□  1:1 · 1080×1080', maxWidthRatio: 0.80, safeAreaBottom: 0.09 }
 };
 
-/* ── Backgrounds: 7 Original Copyright-Free Scenic Photos + 8 Geometric ── */
+/* ── Backgrounds: 7 Original Scenic Photos + 8 Geometric Themes ─────────── */
 const BACKGROUNDS = [
-  // Scenic photographic backgrounds (local, original, 100% copyright-free & CORS-safe)
   { id: 'mosque-twilight', name: 'Mosque Twilight', type: 'photo', src: 'assets/backgrounds/mosque-twilight.jpg', colors: ['#0a252a', '#061318'], accent: '#dfca8c' },
   { id: 'warm-lanterns', name: 'Golden Lanterns', type: 'photo', src: 'assets/backgrounds/warm-lanterns.jpg', colors: ['#232a27', '#0f1312'], accent: '#e7c87e' },
   { id: 'desert-stars', name: 'Desert Stars', type: 'photo', src: 'assets/backgrounds/desert-stars.jpg', colors: ['#121d33', '#070b14'], accent: '#d8c9a8' },
@@ -22,7 +21,6 @@ const BACKGROUNDS = [
   { id: 'ocean-dusk', name: 'Ocean Dusk', type: 'photo', src: 'assets/backgrounds/ocean-dusk.jpg', colors: ['#112f38', '#081720'], accent: '#f0cfa0' },
   { id: 'aurora-night', name: 'Aurora Lake', type: 'photo', src: 'assets/backgrounds/aurora-night.jpg', colors: ['#0c2928', '#051015'], accent: '#9ee0cd' },
 
-  // Geometric Islamic pattern themes
   { id: 'forest', name: 'Emerald Sanctuary', type: 'gradient', colors: ['#153f36', '#061e19'], accent: '#dfca8c' },
   { id: 'night', name: 'Midnight Indigo', type: 'gradient', colors: ['#1c2d4d', '#071120'], accent: '#bdd1ec' },
   { id: 'dawn', name: 'Desert Dusk', type: 'gradient', colors: ['#6f4742', '#261e2e'], accent: '#f0d4b0' },
@@ -32,6 +30,23 @@ const BACKGROUNDS = [
   { id: 'abyss', name: 'Ocean Abyss', type: 'gradient', colors: ['#103b4a', '#061822'], accent: '#a9dce8' },
   { id: 'parchment', name: 'Warm Sand', type: 'gradient', colors: ['#f2ead8', '#dfd0b4'], accent: '#6d5021', light: true }
 ];
+
+/* ── Font Subsets & Sample Text (ensures Arabic unicode-range actually loads!) ── */
+const ARABIC_FONTS = {
+  'Amiri Quran': { weight: 400, fallback: 'serif', sample: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ' },
+  'Scheherazade New': { weight: 400, fallback: 'serif', sample: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ' },
+  'Noto Naskh Arabic': { weight: 500, fallback: 'serif', sample: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ' },
+  'Lateef': { weight: 400, fallback: 'serif', sample: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ' }
+};
+
+const TRANSLATION_FONTS = {
+  'DM Sans': { weight: 400, fallback: 'sans-serif', sample: 'For indeed, with hardship will be ease.' },
+  'Inter': { weight: 400, fallback: 'sans-serif', sample: 'For indeed, with hardship will be ease.' },
+  'Lora': { weight: 400, fallback: 'serif', sample: 'For indeed, with hardship will be ease.' },
+  'Playfair Display': { weight: 400, fallback: 'serif', sample: 'For indeed, with hardship will be ease.' },
+  'Noto Naskh Arabic': { weight: 400, fallback: 'serif', sample: 'بیشک مشکل کے ساتھ آسانی ہے۔' },
+  'Noto Nastaliq Urdu': { weight: 400, fallback: 'serif', sample: 'بیشک مشکل کے ساتھ آسانی ہے۔' }
+};
 
 /* ── Color Swatch Presets ───────────────────────────────────────────────── */
 const ARABIC_SWATCHES = ['#fffdf4', '#ffffff', '#f5dfa0', '#d6f0e4', '#cfe0f5', '#f5d5b8', '#f2cad7', '#1a2822'];
@@ -49,7 +64,7 @@ const TRANSLATIONS = {
   'hi.hindi': 'Suhel Farooq Khan'
 };
 
-/* ── Copyright-Safe Reciters (Alafasy & As-Sudais intentionally excluded) ─ */
+/* ── Classic Archive & Educational Reciters (EveryAyah, all 114 Surahs) ─── */
 const EVERYAYAH_FOLDERS = {
   'ar.husary': 'Husary_128kbps',
   'ar.husarymujawwad': 'Husary_128kbps_Mujawwad',
@@ -68,7 +83,6 @@ const EVERYAYAH_FOLDERS = {
 };
 
 const RECITER_NAMES = {
-  'cc0.sadaqah': 'Copyright Free Sadaqah (CC0 1.0 Public Domain)',
   'ar.husary': 'Mahmoud Khalil Al-Husary (Murattal · Classic Archive)',
   'ar.husarymujawwad': 'Mahmoud Khalil Al-Husary (Mujawwad · Classic Archive)',
   'ar.husarymuallim': 'Mahmoud Khalil Al-Husary (Muallim · Teaching)',
@@ -81,37 +95,9 @@ const RECITER_NAMES = {
   'ar.ayyoub': 'Muhammad Ayyoub (Classic Murattal)',
   'ar.akhdar': 'Ibrahim Al-Akhdar (Classic Murattal)',
   'ar.basfar': 'Abdullah Basfar (Classic Murattal)',
-  'custom': 'Custom per-ayah recording / upload',
-  'upload': 'Uploaded audio track',
   'none': 'Silent video (no audio)',
   'en.walk': 'Ibrahim Walk (English narration)',
   'ur.khan': 'Shamshad Ali Khan (Urdu narration)'
-};
-
-/* ── Verified CC0 1.0 Public Domain Surahs (Copyright Free Sadaqah) ────── */
-const CC0_SURAHS = {
-  1: '1. Al Fatihah.flac',
-  93: '93. Ad Duhaa.flac',
-  94: '94. Al Inshirah.flac',
-  95: '95. At Tin.flac',
-  97: '97. Al Qadr.flac',
-  98: '98. Al Bayyinah.flac',
-  99: '99. Az Zalzalah.flac',
-  100: '100. Al Adiyat.flac',
-  101: "101. Al Qari'ah.flac",
-  102: '102. At Takathur.flac',
-  103: '103. Al Asr.flac',
-  104: '104. Al Humazah.flac',
-  105: '105. Al Fil.flac',
-  106: '106. Quraysh.flac',
-  107: "107. Al Ma'un.flac",
-  108: '108. Al Kawthar.flac',
-  109: '109. Al Kafirun.flac',
-  110: '110. An Nasr.flac',
-  111: '111. Al Masad.flac',
-  112: '112. Al Ikhlas.flac',
-  113: '113. Al Falaq.flac',
-  114: '114. An Nas.flac'
 };
 
 /* ── Default Styling & App State ────────────────────────────────────────── */
@@ -160,21 +146,74 @@ let selected = 0;
 let chapters = [];
 let bgImage = null;
 const photoCache = new Map();
-let uploadBuffer = null;
-let cc0Cache = new Map();
+const loadedFonts = new Set();
 let audioContext = null;
 let loadedAudio = null;
 let audioKey = '';
-let run = null;
-let narrationClips = [];
 let narrationCache = new Map();
-let arabicClips = [];
-let recordingBusy = false;
+let run = null;
 let currentAnalyser = null;
 let analyserData = null;
 
-const microphone = new AyahRecorder();
-$('micConsent').checked = false;
+/* ── Font Loading Helpers (Forces Arabic unicode-range Download!) ───────── */
+async function ensureFontLoaded(fontName, meta, sampleText = '') {
+  const key = `${meta.weight}:${fontName}`;
+  const text = (sampleText || meta.sample || 'A').slice(0, 60);
+  if (!document.fonts?.load) return;
+  try {
+    // Load BOTH the font's primary sample AND any actual verse text so every glyph subset is cached
+    await document.fonts.load(`${meta.weight} 48px "${fontName}"`, text);
+    if (text !== meta.sample) {
+      await document.fonts.load(`${meta.weight} 48px "${fontName}"`, meta.sample);
+    }
+    loadedFonts.add(key);
+  } catch (err) {
+    console.warn('Font load failed:', fontName, err);
+  }
+}
+
+async function ensureActiveFontsLoaded() {
+  const verse = state.verses[selected];
+  const arMeta = ARABIC_FONTS[state.arabicFont] || ARABIC_FONTS['Amiri Quran'];
+  const trMeta = TRANSLATION_FONTS[state.translationFont] || TRANSLATION_FONTS['DM Sans'];
+  await Promise.all([
+    ensureFontLoaded(state.arabicFont, arMeta, verse?.arabic || arMeta.sample),
+    ensureFontLoaded(state.translationFont, trMeta, verse?.meaning || trMeta.sample)
+  ]);
+}
+
+function preloadAllFontsInBackground() {
+  if (!document.fonts?.load) return;
+  const tasks = [
+    ...Object.entries(ARABIC_FONTS).map(([name, meta]) => ensureFontLoaded(name, meta, meta.sample)),
+    ...Object.entries(TRANSLATION_FONTS).map(([name, meta]) => ensureFontLoaded(name, meta, meta.sample))
+  ];
+  Promise.allSettled(tasks).then(() => draw(0));
+}
+
+function updateFontSamples() {
+  const arMeta = ARABIC_FONTS[state.arabicFont] || ARABIC_FONTS['Amiri Quran'];
+  const trMeta = TRANSLATION_FONTS[state.translationFont] || TRANSLATION_FONTS['DM Sans'];
+  const arSample = $('arabicFontSample');
+  const trSample = $('translationFontSample');
+  if (arSample) {
+    arSample.style.fontFamily = `"${state.arabicFont}", ${arMeta.fallback}`;
+    arSample.style.fontWeight = String(arMeta.weight);
+  }
+  if (trSample) {
+    const isUrduFont = state.translationFont.includes('Urdu') || state.translationFont.includes('Arabic');
+    trSample.dir = isUrduFont ? 'rtl' : 'ltr';
+    trSample.lang = state.translationFont.includes('Urdu') ? 'ur' : 'en';
+    trSample.textContent = trMeta.sample;
+    trSample.style.fontFamily = `"${state.translationFont}", ${trMeta.fallback}`;
+    trSample.style.fontWeight = String(trMeta.weight);
+  }
+  // Mirror chosen Arabic font in the verse editor textarea too
+  const arInput = $('arabic');
+  if (arInput) {
+    arInput.style.fontFamily = `"${state.arabicFont}", ${arMeta.fallback}`;
+  }
+}
 
 /* ── Utility Helpers ────────────────────────────────────────────────────── */
 function status(text, error = false) {
@@ -313,7 +352,6 @@ function updateContrastBadges() {
 
 /* ── Tabs & Help Dialog ─────────────────────────────────────────────────── */
 function switchTab(name) {
-  if (recordingBusy) return;
   stop();
   activeTab = name;
   $('mobileNext').textContent =
@@ -520,7 +558,6 @@ for (const key of ['arabicColor', 'translationColor', 'accentColor']) {
 /* ── Wire Sliders, Selects, Checkboxes ──────────────────────────────────── */
 const RANGE_KEYS = ['shade', 'bgBlur', 'arabicSize', 'arabicLineHeight', 'translationSize', 'translationLineHeight', 'shadowStrength', 'verticalOffset'];
 const CHECK_KEYS = ['kenBurns', 'showTranslation', 'showReference', 'showOrnament', 'showVisualizer', 'textCard'];
-const SELECT_STYLE_KEYS = ['arabicFont', 'translationFont'];
 
 for (const key of RANGE_KEYS) {
   $(key).addEventListener('input', (e) => {
@@ -539,14 +576,31 @@ for (const key of CHECK_KEYS) {
   });
 }
 
-for (const key of SELECT_STYLE_KEYS) {
-  $(key).addEventListener('change', async (e) => {
-    if (run) return;
-    state[key] = e.target.value;
-    await document.fonts.ready;
-    dirty();
-  });
-}
+$('arabicFont').addEventListener('change', async (e) => {
+  if (run) return;
+  const font = e.target.value;
+  state.arabicFont = font;
+  updateFontSamples();
+  status(`Loading Arabic font "${font}"…`);
+  const meta = ARABIC_FONTS[font] || ARABIC_FONTS['Amiri Quran'];
+  const verse = state.verses[selected];
+  await ensureFontLoaded(font, meta, verse?.arabic || meta.sample);
+  dirty();
+  status(`Arabic font changed to ${font}.`);
+});
+
+$('translationFont').addEventListener('change', async (e) => {
+  if (run) return;
+  const font = e.target.value;
+  state.translationFont = font;
+  updateFontSamples();
+  status(`Loading translation font "${font}"…`);
+  const meta = TRANSLATION_FONTS[font] || TRANSLATION_FONTS['DM Sans'];
+  const verse = state.verses[selected];
+  await ensureFontLoaded(font, meta, verse?.meaning || meta.sample);
+  dirty();
+  status(`Translation font changed to ${font}.`);
+});
 
 $('channel').addEventListener('input', (e) => {
   if (run) return;
@@ -559,6 +613,7 @@ $('resetStyle').onclick = async () => {
   state = { ...state, ...DEFAULT_STYLE, background: null };
   bgImage = null;
   await ensureThemePhoto(BACKGROUNDS[0]);
+  await ensureActiveFontsLoaded();
   setUI();
   dirty();
   status('Design, fonts, and colors reset to defaults.');
@@ -599,9 +654,7 @@ $('bgFile').onchange = async (e) => {
 /* ── Surah & Verse Loading ──────────────────────────────────────────────── */
 function updateSurahHints() {
   const ch = chapters.find((c) => c.number === +$('surah').value);
-  const maxAyahs = ch?.numberOfAyahs || 286;
-  $('start').max = maxAyahs;
-  $('surahCc0Hint').hidden = !CC0_SURAHS[+$('surah').value];
+  $('start').max = ch?.numberOfAyahs || 286;
   const fullBtn = $('loadFullSurah');
   if (ch && ch.numberOfAyahs <= 10) {
     fullBtn.hidden = false;
@@ -654,20 +707,17 @@ async function loadPassage(surah, start, count, translation) {
     state.originals = structuredClone(state.verses);
     state.durations = state.verses.map(() => 7);
 
-    // Auto-select Urdu font if switching to Urdu
     if (translation.startsWith('ur.') && !state.translationFont.includes('Urdu') && !state.translationFont.includes('Arabic')) {
       state.translationFont = 'Noto Nastaliq Urdu';
     } else if (!translation.startsWith('ur.') && state.translationFont === 'Noto Nastaliq Urdu') {
       state.translationFont = 'DM Sans';
     }
 
-    clearClips();
-    uploadBuffer = null;
-    $('audioFile').value = '';
     selected = 0;
+    await ensureActiveFontsLoaded();
     setUI();
     dirty();
-    status('Passage loaded. Review each verse, customize style, and check audio safety.');
+    status('Passage loaded. Review each verse and customize your design.');
     return true;
   } catch (err) {
     status('Could not load this passage. Check your internet connection and retry.', true);
@@ -734,7 +784,6 @@ $('arabic').oninput = () => {
   state.verses[selected].arabic = $('arabic').value;
   $('editedLabel').textContent = 'Edited';
   dirty();
-  renderArabicClips();
 };
 
 $('meaning').oninput = () => {
@@ -742,7 +791,6 @@ $('meaning').oninput = () => {
   state.verses[selected].meaning = $('meaning').value;
   $('editedLabel').textContent = 'Edited';
   dirty();
-  renderNarration();
 };
 
 $('restore').onclick = () => {
@@ -750,62 +798,22 @@ $('restore').onclick = () => {
   state.verses[selected] = structuredClone(state.originals[selected]);
   editUI();
   dirty();
-  renderNarration();
-  renderArabicClips();
 };
 
-/* ── Copyright Safety Banner & CC0 Surah Picker ─────────────────────────── */
+/* ── Audio Status Banner & Timings ──────────────────────────────────────── */
 function updateSafetyUI() {
   const banner = $('safetyBanner');
   const icon = $('safetyIcon');
   const text = $('safetyText');
-  const cc0Panel = $('cc0Notice');
 
-  if (state.reciter === 'cc0.sadaqah') {
-    banner.className = 'safety-banner';
-    icon.textContent = '★';
-    text.innerHTML = '<strong>Maximum Safety (CC0 1.0 Public Domain):</strong> Audio from Copyright Free Sadaqah is dedicated to the public domain. Safe to monetize on YouTube &amp; Reels with zero copyright restrictions.';
-  } else if (state.reciter === 'custom' || state.reciter === 'upload') {
-    banner.className = 'safety-banner';
-    icon.textContent = '✓';
-    text.innerHTML = '<strong>100% Yours:</strong> Recording your own voice or uploading licensed audio guarantees full ownership and zero third-party claims.';
-  } else if (state.reciter === 'none') {
+  if (state.reciter === 'none') {
     banner.className = 'safety-banner';
     icon.textContent = '◌';
-    text.innerHTML = '<strong>Silent Export:</strong> No audio track is embedded, so you can freely add YouTube Audio Library or your own recitation later.';
+    text.innerHTML = '<strong>Silent Export:</strong> No audio track is embedded. Add your own recitation or YouTube Audio Library music later in any editor.';
   } else {
     banner.className = 'safety-banner warn';
     icon.textContent = '○';
-    text.innerHTML = '<strong>Low-Risk Classic Archive:</strong> Commercial reciters (Alafasy / As-Sudais) were removed. Classic/educational archives carry far lower Content ID risk, though no third-party recording can be 100% immune to automated claims. Use <strong>CC0 1.0</strong> or your own voice for absolute safety.';
-  }
-
-  cc0Panel.hidden = state.reciter !== 'cc0.sadaqah';
-  if (!cc0Panel.hidden) {
-    const supported = Boolean(CC0_SURAHS[state.surah]);
-    $('cc0StatusText').innerHTML = supported
-      ? `<strong>✓ Surah ${state.surah} is available in CC0 1.0!</strong> Uses the full-surah FLAC recording starting from Ayah 1. ${state.start !== 1 ? 'Tip: click the chip below to load from Ayah 1.' : 'Adjust per-verse timings below to match each ayah.'}`
-      : `Surah ${state.surah} is not yet in the CC0 1.0 collection. Tap any available Surah below to load it with guaranteed CC0 audio:`;
-
-    const chips = $('cc0SurahChips');
-    chips.replaceChildren();
-    Object.keys(CC0_SURAHS).forEach((numStr) => {
-      const num = +numStr;
-      const ch = chapters.find((c) => c.number === num);
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'cc0-chip' + (num === state.surah ? ' active' : '');
-      b.textContent = `${num}. ${ch ? ch.englishName : 'Surah ' + num}`;
-      b.onclick = async () => {
-        if (run) return;
-        const count = Math.min(10, ch?.numberOfAyahs || 1);
-        $('surah').value = num;
-        updateSurahHints();
-        $('start').value = 1;
-        $('count').value = count;
-        await loadPassage(num, 1, count, state.translation);
-      };
-      chips.append(b);
-    });
+    text.innerHTML = '<strong>Classic Archive &amp; Educational Reciters:</strong> Mainstream heavily claimed reciters (Alafasy &amp; As-Sudais) are excluded. These classic archives work across all 114 Surahs and carry lower claim risk, though always review YouTube’s copyright check after uploading.';
   }
 }
 
@@ -815,23 +823,36 @@ $('reciter').onchange = () => {
   state.reciter = $('reciter').value;
   updateSafetyUI();
   renderTimings();
-  renderArabicClips();
   dirty();
 };
 
+$('narration').onchange = () => {
+  if (run) return;
+  state.narration = $('narration').value;
+  renderNarrationHint();
+  dirty();
+};
+
+function renderNarrationHint() {
+  $('narration').value = ['en.walk', 'ur.khan'].includes(state.narration) ? state.narration : 'none';
+  const hint = $('narrationHint');
+  hint.hidden = state.narration === 'none';
+  if (state.narration === 'en.walk') {
+    hint.textContent = 'Ibrahim Walk reads Saheeh International. Choose English · Saheeh International in Verses. Verify reuse rights before monetizing.';
+  } else if (state.narration === 'ur.khan') {
+    hint.textContent = 'Shamshad Ali Khan reads Urdu translation. Choose an Urdu translation in Verses. Verify reuse rights before monetizing.';
+  }
+}
+
 function renderTimings() {
-  $('uploadAudio').hidden = state.reciter !== 'upload';
   const box = $('timings');
   box.replaceChildren();
-  if (!['upload', 'none', 'cc0.sadaqah'].includes(state.reciter)) return;
+  if (state.reciter !== 'none') return;
 
   const heading = document.createElement('p');
   heading.className = 'small muted';
   heading.style.margin = '12px 0 4px';
-  heading.textContent =
-    state.reciter === 'cc0.sadaqah'
-      ? 'Full-surah CC0 audio splits duration equally across verses by default. Fine-tune each slide below after previewing:'
-      : 'Slide duration per verse (seconds):';
+  heading.textContent = 'Slide duration per verse (seconds):';
   box.append(heading);
 
   state.verses.forEach((v, i) => {
@@ -860,26 +881,6 @@ function renderTimings() {
     box.append(label);
   });
 }
-
-$('audioFile').onchange = async (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  try {
-    if (file.size > 80 * 1024 * 1024) throw Error('Choose audio smaller than 80 MB.');
-    uploadBuffer = await getContext().decodeAudioData(await file.arrayBuffer());
-    if (uploadBuffer.duration < state.verses.length * 0.5) {
-      throw Error('Recording is too short. Allow at least 0.5 seconds per verse.');
-    }
-    state.durations = state.verses.map(() => +(uploadBuffer.duration / state.verses.length).toFixed(2));
-    $('audioName').textContent = `${file.name} · ${uploadBuffer.duration.toFixed(1)}s loaded. Fine-tune verse timings below.`;
-    renderTimings();
-    dirty();
-    status('Custom audio uploaded. Preview to align timings.');
-  } catch (err) {
-    uploadBuffer = null;
-    status(err.message || 'Could not decode audio file. Try MP3, M4A, WAV, or FLAC.', true);
-  }
-};
 
 /* ── Canvas Drawing Engine ──────────────────────────────────────────────── */
 function wrapped(text, maxWidth, font, rtl = false) {
@@ -962,10 +963,13 @@ function computeTextLayout(v, w, h, ratioSpec) {
   const maxBlockHeight = h * (state.ratio === '16:9' ? 0.56 : 0.54);
   const scaleFactor = state.ratio === '16:9' ? 0.86 : state.ratio === '1:1' ? 0.88 : 1;
 
+  const arMeta = ARABIC_FONTS[state.arabicFont] || ARABIC_FONTS['Amiri Quran'];
+  const trMeta = TRANSLATION_FONTS[state.translationFont] || TRANSLATION_FONTS['DM Sans'];
+
   let a = state.arabicSize * scaleFactor;
   let t = state.translationSize * scaleFactor;
-  const arFont = `'${state.arabicFont}', serif`;
-  const trFont = `'${state.translationFont}', sans-serif`;
+  const arFontFamily = `"${state.arabicFont}", ${arMeta.fallback}`;
+  const trFontFamily = `"${state.translationFont}", ${trMeta.fallback}`;
   const hasTr = state.showTranslation && v.meaning.trim().length > 0;
   const arLH = state.arabicLineHeight;
   const trLH = state.translationLineHeight;
@@ -974,10 +978,9 @@ function computeTextLayout(v, w, h, ratioSpec) {
   let trLines = [];
   let total = 0;
 
-  // Shrink gracefully only if a very long verse would overflow the frame
   for (let i = 0; i < 40; i++) {
-    arLines = wrapped(v.arabic, maxWidth, `${a}px ${arFont}`, true);
-    trLines = hasTr ? wrapped(v.meaning, maxWidth * 0.96, `${t}px ${trFont}`, isUrdu) : [];
+    arLines = wrapped(v.arabic, maxWidth, `${arMeta.weight} ${a}px ${arFontFamily}`, true);
+    trLines = hasTr ? wrapped(v.meaning, maxWidth * 0.96, `${trMeta.weight} ${t}px ${trFontFamily}`, isUrdu) : [];
     const arHeight = arLines.length * a * arLH;
     const gap = trLines.length ? Math.max(40, a * 0.72) : 0;
     const trHeight = trLines.length * t * trLH;
@@ -987,7 +990,7 @@ function computeTextLayout(v, w, h, ratioSpec) {
     t *= 0.96;
   }
 
-  return { a, t, arFont, trFont, arLines, trLines, total, isUrdu, maxWidth };
+  return { a, t, arWeight: arMeta.weight, trWeight: trMeta.weight, arFontFamily, trFontFamily, arLines, trLines, total, isUrdu, maxWidth };
 }
 
 function draw(progress = 0) {
@@ -1008,27 +1011,20 @@ function draw(progress = 0) {
 
   ctx.clearRect(0, 0, w, h);
 
-  // 1. Background layer (photo or geometric)
+  // 1. Background layer
   const activeImg = state.background ? bgImage : photoCache.get(theme.id);
   ctx.save();
-  if (state.bgBlur > 0) {
-    ctx.filter = `blur(${state.bgBlur}px)`;
-  }
+  if (state.bgBlur > 0) ctx.filter = `blur(${state.bgBlur}px)`;
   const blurPadZoom = state.bgBlur > 0 ? zoom * 1.06 : zoom;
-  if (activeImg) {
-    drawCoverImage(activeImg, w, h, blurPadZoom);
-  } else {
-    drawGeometricPattern(w, h, theme);
-  }
+  if (activeImg) drawCoverImage(activeImg, w, h, blurPadZoom);
+  else drawGeometricPattern(w, h, theme);
   ctx.restore();
 
-  // 2. Shade overlay
+  // 2. Shade overlay & subtle vignette
   if (state.shade > 0) {
     ctx.fillStyle = `rgba(0, 0, 0, ${state.shade / 100})`;
     ctx.fillRect(0, 0, w, h);
   }
-
-  // Subtle vignette for extra depth on photos
   if (activeImg) {
     const vig = ctx.createRadialGradient(centerX, h * 0.45, Math.min(w, h) * 0.2, centerX, h * 0.5, Math.max(w, h) * 0.75);
     vig.addColorStop(0, 'rgba(0,0,0,0)');
@@ -1092,7 +1088,7 @@ function draw(progress = 0) {
     ctx.shadowBlur = state.shadowStrength * 1.4;
     ctx.shadowOffsetY = Math.min(4, state.shadowStrength * 0.2);
   }
-  ctx.font = `${l.a}px ${l.arFont}`;
+  ctx.font = `${l.arWeight} ${l.a}px ${l.arFontFamily}`;
   ctx.direction = 'rtl';
   for (const line of l.arLines) {
     ctx.fillText(line, centerX, y + (l.a * state.arabicLineHeight) / 2);
@@ -1102,7 +1098,7 @@ function draw(progress = 0) {
   // 7. Translation text
   if (l.trLines.length) {
     y += Math.max(40, l.a * 0.72);
-    ctx.font = `${l.t}px ${l.trFont}`;
+    ctx.font = `${l.trWeight} ${l.t}px ${l.trFontFamily}`;
     ctx.direction = l.isUrdu ? 'rtl' : 'ltr';
     ctx.fillStyle = state.translationColor;
     for (const line of l.trLines) {
@@ -1112,7 +1108,7 @@ function draw(progress = 0) {
   }
   ctx.restore();
 
-  // 8. Audio Visualizer (subtle animated bars while playing/exporting)
+  // 8. Audio Visualizer
   const bottomAnchor = topY + l.total + (state.textCard ? 92 : 78);
   const safeBottomLimit = h * (1 - ratioSpec.safeAreaBottom);
 
@@ -1144,12 +1140,12 @@ function draw(progress = 0) {
     const chapter = chapters.find((c) => c.number === state.surah);
     const refLabel = `${(chapter?.englishName || 'Surah ' + state.surah).toUpperCase()}  ·  ${state.surah}:${v.ayah}`;
     ctx.fillStyle = state.accentColor;
-    ctx.font = `600 ${Math.round(w * 0.025)}px 'Manrope', sans-serif`;
+    ctx.font = `600 ${Math.round(w * 0.025)}px "Manrope", sans-serif`;
     ctx.fillText(refLabel, centerX, refY);
 
     if (state.showTranslation) {
       const editedTag = state.originals[selected]?.meaning !== v.meaning ? ' · edited' : '';
-      ctx.font = `400 ${Math.round(w * 0.02)}px 'DM Sans', sans-serif`;
+      ctx.font = `400 ${Math.round(w * 0.02)}px "DM Sans", sans-serif`;
       ctx.fillStyle = state.translationColor;
       ctx.globalAlpha = 0.72;
       ctx.fillText((TRANSLATIONS[state.translation] || state.translation) + editedTag, centerX, refY + Math.round(w * 0.036));
@@ -1159,7 +1155,7 @@ function draw(progress = 0) {
 
   // 10. Optional channel handle
   if (state.channel.trim()) {
-    ctx.font = `500 ${Math.round(w * 0.023)}px 'DM Sans', sans-serif`;
+    ctx.font = `500 ${Math.round(w * 0.023)}px "DM Sans", sans-serif`;
     ctx.fillStyle = state.arabicColor;
     ctx.globalAlpha = 0.65;
     ctx.fillText(state.channel.trim(), centerX, h - (state.ratio === '9:16' ? 210 : 58));
@@ -1179,60 +1175,13 @@ async function fetchEveryAyahBuffer(voice, verse) {
   return getContext().decodeAudioData(bytes);
 }
 
-async function fetchCc0SurahBuffer(surahNum) {
-  if (cc0Cache.has(surahNum)) return cc0Cache.get(surahNum);
-  const file = CC0_SURAHS[surahNum];
-  if (!file) throw Error(`Surah ${surahNum} is not in the CC0 1.0 collection yet.`);
-  const url = `https://copyright-free-sadaqah.github.io/Surah/${encodeURIComponent(file).replace(/'/g, '%27')}`;
-  const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
-  if (!response.ok) throw Error(`Could not download CC0 audio for Surah ${surahNum} (HTTP ${response.status}).`);
-  const bytes = await response.arrayBuffer();
-  const buffer = await getContext().decodeAudioData(bytes);
-  cc0Cache.set(surahNum, buffer);
-  return buffer;
-}
-
 async function prepareArabic() {
-  if (state.reciter === 'cc0.sadaqah') {
-    if (!CC0_SURAHS[state.surah]) {
-      throw Error(`Surah ${state.surah} is not available in CC0 1.0 yet. Choose a highlighted CC0 surah or a classic archive reciter.`);
-    }
-    status('Loading CC0 1.0 public domain recitation…');
-    const buffer = await fetchCc0SurahBuffer(state.surah);
-    const totalRequested = state.durations.reduce((a, b) => a + b, 0);
-    const durations =
-      totalRequested > buffer.duration + 1 || totalRequested < 1
-        ? state.verses.map(() => +(buffer.duration / state.verses.length).toFixed(2))
-        : state.durations;
-    return { buffers: [buffer], durations, singleTrack: true, startOffset: 0 };
-  }
-
-  if (state.reciter === 'custom') {
-    const buffers = state.verses.map((v, i) => {
-      const clip = arabicClips[i];
-      if (!clip) throw Error(`Record or upload Arabic audio for Ayah ${v.ayah}.`);
-      if (clip.text !== v.arabic) throw Error(`Arabic text for Ayah ${v.ayah} changed. Re-record or upload matching audio.`);
-      return clip.buffer;
-    });
-    return { buffers, durations: buffers.map((b) => b.duration + 0.45) };
-  }
-
   if (state.reciter === 'none') {
     return { buffers: [], durations: state.durations };
   }
-
-  if (state.reciter === 'upload') {
-    if (!uploadBuffer) throw Error('Please upload your audio file first.');
-    const total = state.durations.reduce((a, b) => a + b, 0);
-    if (Math.abs(total - uploadBuffer.duration) > 1.2) {
-      throw Error(`Verse timings should add up to ${uploadBuffer.duration.toFixed(1)}s (your audio length).`);
-    }
-    return { buffers: [uploadBuffer], durations: state.durations, singleTrack: true, startOffset: 0 };
-  }
-
   const key = state.reciter + ':' + state.verses.map((v) => v.number).join(',');
   if (loadedAudio && key === audioKey) return loadedAudio;
-  status('Preparing copyright-safe recitation…');
+  status('Preparing recitation…');
   const buffers = [];
   for (const verse of state.verses) {
     buffers.push(await fetchEveryAyahBuffer(state.reciter, verse));
@@ -1243,21 +1192,10 @@ async function prepareArabic() {
 }
 
 async function prepareAudio() {
-  if (state.narration === 'upload') {
-    for (let i = 0; i < state.verses.length; i++) {
-      if (!narrationClips[i]) throw Error(`Please record or upload translation audio for Ayah ${state.verses[i].ayah}.`);
-      if (narrationClips[i].text !== state.verses[i].meaning) {
-        throw Error(`Translation for Ayah ${state.verses[i].ayah} changed. Update its recording.`);
-      }
-    }
-  }
-
   const arabic = await prepareArabic();
   let translations = [];
 
-  if (state.narration === 'upload') {
-    translations = narrationClips.map((c) => c.buffer);
-  } else if (['en.walk', 'ur.khan'].includes(state.narration)) {
+  if (['en.walk', 'ur.khan'].includes(state.narration)) {
     const langPrefix = state.narration === 'en.walk' ? 'en.' : 'ur.';
     if (!state.translation.startsWith(langPrefix)) {
       throw Error(`Select an ${langPrefix === 'en.' ? 'English' : 'Urdu'} written translation to match this spoken narration.`);
@@ -1266,7 +1204,7 @@ async function prepareAudio() {
       throw Error('Ibrahim Walk reads Saheeh International. Switch written translation to match.');
     }
     if (state.verses.some((v, i) => v.meaning !== state.originals[i].meaning)) {
-      throw Error('Pre-recorded translation cannot read edited text. Restore source text or record your own.');
+      throw Error('Pre-recorded translation cannot read edited text. Restore source text or disable spoken translation.');
     }
     status('Preparing spoken translation…');
     for (const verse of state.verses) {
@@ -1282,199 +1220,6 @@ async function prepareAudio() {
 
   return buildAudioTimeline(arabic, translations);
 }
-
-/* ── Microphone Recording & Clip Management ─────────────────────────────── */
-$('narration').onchange = () => {
-  if (run) return;
-  state.narration = $('narration').value;
-  renderNarration();
-  dirty();
-};
-
-function updateMicConsent() {
-  $('micPermission').hidden = state.reciter !== 'custom' && state.narration !== 'upload';
-}
-
-function renderNarration() {
-  updateMicConsent();
-  $('narration').value = state.narration || 'none';
-  const box = $('narrationUploads');
-  box.replaceChildren();
-  box.hidden = state.narration !== 'upload';
-  const hint = $('narrationHint');
-  hint.hidden = (state.narration || 'none') === 'none';
-
-  if (state.narration === 'upload') {
-    hint.textContent = 'Record or upload one clip per verse. Plays right after the Arabic recitation.';
-  } else if (state.narration === 'en.walk') {
-    hint.textContent = 'Ibrahim Walk reads Saheeh International. Note: verify reuse rights before monetizing.';
-  } else if (state.narration === 'ur.khan') {
-    hint.textContent = 'Shamshad Ali Khan reads Urdu translation. Note: verify reuse rights before monetizing.';
-  }
-
-  if (!box.hidden) state.verses.forEach((_, i) => box.append(audioCard('translation', i)));
-}
-
-function renderArabicClips() {
-  updateMicConsent();
-  const box = $('arabicClips');
-  box.replaceChildren();
-  box.hidden = state.reciter !== 'custom';
-  if (!box.hidden) state.verses.forEach((_, i) => box.append(audioCard('arabic', i)));
-}
-
-function clearClips() {
-  for (const clip of [...arabicClips, ...narrationClips]) {
-    if (clip?.url) URL.revokeObjectURL(clip.url);
-  }
-  arabicClips = [];
-  narrationClips = [];
-  document.querySelectorAll('audio').forEach((a) => a.pause());
-}
-
-function clipText(kind, idx) {
-  return state.verses[idx][kind === 'arabic' ? 'arabic' : 'meaning'];
-}
-
-function clipList(kind) {
-  return kind === 'arabic' ? arabicClips : narrationClips;
-}
-
-async function storeClip(kind, idx, blob, name, text) {
-  if (blob.size > 80 * 1024 * 1024) throw Error('Choose audio smaller than 80 MB.');
-  const buffer = await getContext().decodeAudioData(await blob.arrayBuffer());
-  if (buffer.duration < 0.5 || buffer.duration > 180) {
-    throw Error('Clip length must be between 0.5 and 180 seconds.');
-  }
-  const list = clipList(kind);
-  if (list[idx]?.url) URL.revokeObjectURL(list[idx].url);
-  list[idx] = { buffer, blob, name, text, url: URL.createObjectURL(blob) };
-  dirty();
-}
-
-function audioCard(kind, idx) {
-  const verse = state.verses[idx];
-  const clip = clipList(kind)[idx];
-  const label = (kind === 'arabic' ? 'Arabic' : 'Translation') + ' · Ayah ' + verse.ayah;
-
-  const card = document.createElement('div');
-  card.className = 'narration-card';
-
-  const heading = document.createElement('h4');
-  heading.textContent = label;
-
-  const excerpt = document.createElement('p');
-  excerpt.className = 'recording-text';
-  excerpt.textContent = clipText(kind, idx);
-  excerpt.dir = kind === 'arabic' || state.translation.startsWith('ur.') ? 'rtl' : 'ltr';
-  excerpt.lang = kind === 'arabic' ? 'ar' : state.translation.startsWith('ur.') ? 'ur' : 'en';
-
-  const record = document.createElement('button');
-  record.type = 'button';
-  record.className = 'outline';
-  record.textContent = clip ? 'Re-record' : 'Record';
-
-  const cancel = document.createElement('button');
-  cancel.type = 'button';
-  cancel.className = 'text-button';
-  cancel.textContent = 'Cancel';
-  cancel.hidden = true;
-  cancel.onclick = () => microphone.cancel();
-
-  const timer = document.createElement('span');
-  timer.className = 'recording-timer';
-  timer.setAttribute('role', 'status');
-
-  record.onclick = async () => {
-    if (recordingBusy) {
-      microphone.stop();
-      record.disabled = true;
-      return;
-    }
-    if (!$('micConsent').checked) {
-      status('Check the microphone consent box above before recording.', true);
-      $('micConsent').focus();
-      return;
-    }
-    stop();
-    recordingBusy = true;
-    lock(true);
-    cancel.hidden = false;
-    timer.textContent = 'Waiting for microphone…';
-    const text = clipText(kind, idx);
-    let interval;
-    try {
-      const blob = await microphone.start(() => {
-        record.textContent = 'Stop recording';
-        record.disabled = false;
-        const begin = Date.now();
-        timer.textContent = 'Recording · 00:00';
-        interval = setInterval(() => {
-          timer.textContent = 'Recording · ' + timeLabel((Date.now() - begin) / 1000);
-        }, 250);
-      });
-      clearInterval(interval);
-      await storeClip(kind, idx, blob, 'Recorded ' + label, text);
-      status(label + ' saved.');
-    } catch (error) {
-      status(error.message || 'Microphone error.', error.message !== 'Recording cancelled.');
-    } finally {
-      clearInterval(interval);
-      recordingBusy = false;
-      lock(false);
-      renderArabicClips();
-      renderNarration();
-    }
-  };
-
-  const fileLabel = document.createElement('label');
-  fileLabel.textContent = 'Or upload audio file';
-  fileLabel.htmlFor = `${kind}File${idx}`;
-
-  const input = document.createElement('input');
-  input.type = 'file';
-  input.accept = 'audio/*';
-  input.id = fileLabel.htmlFor;
-  input.onchange = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    try {
-      await storeClip(kind, idx, file, file.name, clipText(kind, idx));
-      renderArabicClips();
-      renderNarration();
-      status(label + ' uploaded.');
-    } catch (err) {
-      status(err.message, true);
-    }
-  };
-
-  card.append(heading, excerpt, record, cancel, timer, fileLabel, input);
-
-  if (clip) {
-    const info = document.createElement('p');
-    info.className = 'small muted';
-    info.textContent = `${clip.name} · ${clip.buffer.duration.toFixed(1)}s`;
-    const audio = document.createElement('audio');
-    audio.controls = true;
-    audio.src = clip.url;
-    const remove = document.createElement('button');
-    remove.type = 'button';
-    remove.className = 'text-button';
-    remove.textContent = 'Remove audio';
-    remove.onclick = () => {
-      audio.pause();
-      URL.revokeObjectURL(clip.url);
-      clipList(kind)[idx] = null;
-      dirty();
-      renderArabicClips();
-      renderNarration();
-    };
-    card.append(info, audio, remove);
-  }
-  return card;
-}
-
-window.addEventListener('pagehide', () => microphone.cancel());
 
 /* ── Playback & Video Export ────────────────────────────────────────────── */
 function lock(yes) {
@@ -1514,8 +1259,6 @@ function stop() {
 }
 
 async function play(exporting = false) {
-  if (recordingBusy) return;
-  document.querySelectorAll('audio').forEach((a) => a.pause());
   if (run) {
     stop();
     return;
@@ -1535,6 +1278,7 @@ async function play(exporting = false) {
   $('play').disabled = true;
 
   try {
+    await ensureActiveFontsLoaded();
     await document.fonts.ready;
     const ac = getContext();
     await ac.resume();
@@ -1546,7 +1290,6 @@ async function play(exporting = false) {
     const r = { sources: [], raf: 0, recorder: null, stream: null, cancelled: false };
     run = r;
 
-    // Setup analyser for waveform visualizer
     const analyser = ac.createAnalyser();
     analyser.fftSize = 128;
     analyser.smoothingTimeConstant = 0.8;
@@ -1676,7 +1419,7 @@ $('cancel').onclick = () => {
 };
 
 $('png').onclick = async () => {
-  await document.fonts.ready;
+  await ensureActiveFontsLoaded();
   draw(0);
   canvas.toBlob((blob) => {
     if (blob) {
@@ -1692,10 +1435,8 @@ $('copyDesc').onclick = async () => {
   const endV = state.verses[state.verses.length - 1]?.ayah || startV;
   const rangeStr = startV === endV ? `${state.surah}:${startV}` : `${state.surah}:${startV}-${endV}`;
   const creditLine =
-    state.reciter === 'cc0.sadaqah'
-      ? 'Recitation: Copyright Free Sadaqah (CC0 1.0 Public Domain) — https://copyright-free-sadaqah.github.io/'
-      : state.reciter === 'custom' || state.reciter === 'upload'
-      ? 'Recitation: Original / Licensed Audio'
+    state.reciter === 'none'
+      ? 'Audio: Silent video'
       : `Recitation: ${RECITER_NAMES[state.reciter] || state.reciter} (via EveryAyah Archive)`;
   const text = [
     `Surah ${ch?.englishName || state.surah} (${rangeStr}) — Quran Recitation & Translation`,
@@ -1729,7 +1470,7 @@ $('save').onclick = () => {
 
 $('draftExport').onclick = () => {
   downloadBlob(
-    new Blob([JSON.stringify({ app: 'ayah-studio-pro', version: 2, state }, null, 2)], { type: 'application/json' }),
+    new Blob([JSON.stringify({ app: 'ayah-studio-pro', version: 3, state }, null, 2)], { type: 'application/json' }),
     `ayah-studio-surah-${state.surah}.json`
   );
   status('Project file downloaded.');
@@ -1755,6 +1496,13 @@ function validDraft(s) {
 async function restoreDraft(s) {
   if (!validDraft(s)) throw Error('This is not a valid Ayah Studio project.');
   state = { ...DEFAULT_STYLE, ...state, ...s };
+  // Gracefully migrate drafts that referenced removed reciters/narration options
+  if (!EVERYAYAH_FOLDERS[state.reciter] && state.reciter !== 'none') {
+    state.reciter = 'ar.husary';
+  }
+  if (!['none', 'en.walk', 'ur.khan'].includes(state.narration)) {
+    state.narration = 'none';
+  }
   if (state.background && /^data:image\/(jpeg|png|webp);base64,/.test(state.background)) {
     bgImage = await loadImage(state.background);
   } else {
@@ -1763,10 +1511,9 @@ async function restoreDraft(s) {
     const bgObj = BACKGROUNDS.find((b) => b.id === state.theme);
     if (bgObj?.type === 'photo') await ensureThemePhoto(bgObj);
   }
-  clearClips();
   selected = 0;
-  uploadBuffer = null;
   loadedAudio = null;
+  await ensureActiveFontsLoaded();
   setUI();
   draw(0);
   saveLocal();
@@ -1779,7 +1526,7 @@ $('draftFile').onchange = async (e) => {
     if (file.size > 20 * 1024 * 1024) throw Error('Project file is too large.');
     const data = JSON.parse(await file.text());
     await restoreDraft(data.state);
-    status('Project restored! Re-add recorded/uploaded audio if used.');
+    status('Project restored.');
   } catch (err) {
     status(err.message || 'Could not open project file.', true);
   }
@@ -1791,16 +1538,16 @@ function setUI() {
   $('start').value = state.start;
   $('count').value = state.count;
   $('translation').value = state.translation;
-  $('reciter').value = EVERYAYAH_FOLDERS[state.reciter] || ['cc0.sadaqah', 'custom', 'upload', 'none'].includes(state.reciter)
-    ? state.reciter
-    : 'ar.husary';
+  $('reciter').value = EVERYAYAH_FOLDERS[state.reciter] || state.reciter === 'none' ? state.reciter : 'ar.husary';
   $('channel').value = state.channel || '';
 
   for (const key of RANGE_KEYS) $(key).value = state[key];
   for (const key of CHECK_KEYS) $(key).checked = Boolean(state[key]);
-  for (const key of SELECT_STYLE_KEYS) $(key).value = state[key];
+  $('arabicFont').value = ARABIC_FONTS[state.arabicFont] ? state.arabicFont : 'Amiri Quran';
+  $('translationFont').value = TRANSLATION_FONTS[state.translationFont] ? state.translationFont : 'DM Sans';
 
   applyRatio(state.ratio);
+  updateFontSamples();
   syncColorInputs();
   syncAllSliders();
   updateSurahHints();
@@ -1810,8 +1557,7 @@ function setUI() {
   renderVerseTabs();
   editUI();
   renderTimings();
-  renderArabicClips();
-  renderNarration();
+  renderNarrationHint();
 }
 
 /* ── Mobile Preview Drawer ──────────────────────────────────────────────── */
@@ -1884,7 +1630,6 @@ window.matchMedia('(max-width:760px)').addEventListener('change', (e) => {
     }));
     state.originals = structuredClone(state.verses);
 
-    // Preload default scenic photo
     await ensureThemePhoto(BACKGROUNDS[0]);
 
     let saved = null;
@@ -1896,11 +1641,13 @@ window.matchMedia('(max-width:760px)').addEventListener('change', (e) => {
       await restoreDraft(saved);
       status('Welcome back — your previous draft has been restored.');
     } else {
+      await ensureActiveFontsLoaded();
       setUI();
       draw(0);
     }
 
-    document.fonts.ready.then(() => draw(0));
+    // Preload all font options in the background so font switches are instant
+    preloadAllFontsInBackground();
   } catch (err) {
     console.error(err);
     status('Could not initialize the editor. Serve this folder over HTTP or reload the page.', true);
