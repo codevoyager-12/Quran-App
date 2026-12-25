@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Ayah Studio — Copyright-Safe Quran Video Creator</title>
+  <meta name="description" content="Create stunning Quran verse videos for YouTube Shorts, Reels, and landscape YouTube with independent Arabic &amp; translation font controls, scenic backgrounds, and copyright-safe audio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Lateef:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Scheherazade+New:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./">
+      <span class="brand-icon" aria-hidden="true">۞</span>
+      <span class="brand-name">Ayah Studio<small>Copyright-Safe Edition</small></span>
+    </a>
+    <div class="headnote">Customizable Quran videos with safe audio for YouTube &amp; Reels.</div>
+    <div class="header-actions">
+      <span class="safe-pill" title="Mainstream Content-ID claimed reciters removed">
+        <span aria-hidden="true">✓</span> Copyright-Safe Audio
+      </span>
+      <button class="quiet" id="help" type="button">How it works <span aria-hidden="true">?</span></button>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <div>
+        <div class="eyebrow">CUSTOMIZABLE · NO WATERMARK · YOUTUBE READY</div>
+        <h1>Your next verse. <span>Styled your way.</span></h1>
+        <p>Full control over Arabic &amp; translation fonts, colors, scenic backgrounds, and copyright-safe recitation.</p>
+      </div>
+      <div class="intro-badges">
+        <span class="format-badge" id="activeFormatBadge">▯ &nbsp; 9:16 · 1080×1920</span>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <section class="editor" aria-label="Video editor controls">
+        <nav class="tabs" aria-label="Editor steps">
+          <button class="active" type="button" data-tab="verses"><b>1</b> Verses</button>
+          <button type="button" data-tab="design"><b>2</b> Design &amp; Fonts</button>
+          <button type="button" data-tab="audio"><b>3</b> Audio &amp; Export</button>
+        </nav>
+
+        <!-- TAB 1: VERSES -->
+        <div class="panel" id="verses">
+          <div class="section-title">
+            <h2>Begin with an ayah</h2>
+            <span>1–10 verses</span>
+          </div>
+          <p class="muted">Choose a passage or load a complete short surah.</p>
+
+          <label for="surah">Surah</label>
+          <select id="surah"></select>
+
+          <div class="cc0-hint" id="surahCc0Hint" hidden>
+            <span aria-hidden="true">★</span>
+            <span>This surah has a <strong>CC0 1.0 Public Domain</strong> full-surah recitation available in Audio &amp; Export.</span>
+          </div>
+
+          <div class="two">
+            <div>
+              <label for="start">From verse</label>
+              <input id="start" type="number" min="1" value="5">
+            </div>
+            <div>
+              <label for="count">Number of verses</label>
+              <select id="count">
+                <option value="1">1 verse</option>
+                <option value="2" selected>2 verses</option>
+                <option value="3">3 verses</option>
+                <option value="4">4 verses</option>
+                <option value="5">5 verses</option>
+                <option value="6">6 verses</option>
+                <option value="7">7 verses</option>
+                <option value="8">8 verses</option>
+                <option value="9">9 verses</option>
+                <option value="10">10 verses</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="translation">Translation</label>
+          <select id="translation">
+            <option value="en.sahih">English · Saheeh International</option>
+            <option value="en.asad">English · Muhammad Asad</option>
+            <option value="en.pickthall">English · Marmaduke Pickthall</option>
+            <option value="en.yusufali">English · Abdullah Yusuf Ali</option>
+            <option value="ur.jalandhry">Urdu · Fateh Muhammad Jalandhry</option>
+            <option value="ur.ahmedali">Urdu · Ahmed Ali</option>
+            <option value="hi.hindi">Hindi · Suhel Farooq Khan</option>
+          </select>
+
+          <div class="btn-row">
+            <button class="outline" id="load" type="button">Load selected verses</button>
+            <button class="outline secondary-outline" id="loadFullSurah" type="button" hidden>Load full surah</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="section-title">
+            <h3>Review &amp; edit text</h3>
+            <span id="editedLabel">Editable</span>
+          </div>
+          <p class="muted small">Pick a verse tab below to preview and refine its Arabic or translation text.</p>
+
+          <div id="verseTabs" class="verse-tabs" role="tablist" aria-label="Loaded verses"></div>
+
+          <label for="arabic">Arabic text</label>
+          <textarea id="arabic" dir="rtl" lang="ar" rows="3"></textarea>
+
+          <label for="meaning">Translation <span id="translator"></span></label>
+          <textarea id="meaning" rows="3"></textarea>
+
+          <button class="text-button" id="restore" type="button">↺ Restore this verse’s source text</button>
+          <p class="source">Text source: Al Quran Cloud API (with offline default fallback). Always verify Arabic and translation before publishing.</p>
+
+          <button class="primary full" type="button" data-next="design">Next: customize design &amp; fonts →</button>
+        </div>
+
+        <!-- TAB 2: DESIGN & FONTS -->
+        <div class="panel" id="design" hidden>
+          <div class="section-title">
+            <h2>Atmosphere &amp; Typography</h2>
+            <button class="text-button reset-btn" id="resetStyle" type="button">Reset style</button>
+          </div>
+          <p class="muted">Pick a copyright-free background and customize fonts and colors independently.</p>
+
+          <!-- Aspect Ratio -->
+          <div class="subhead">Video format</div>
+          <div class="ratio-picker" role="group" aria-label="Video aspect ratio">
+            <button type="button" class="ratio-btn active" data-ratio="9:16" aria-pressed="true">
+              <strong>9:16</strong><small>Shorts / Reels</small>
+            </button>
+            <button type="button" class="ratio-btn" data-ratio="16:9" aria-pressed="false">
+              <strong>16:9</strong><small>YouTube Wide</small>
+            </button>
+            <button type="button" class="ratio-btn" data-ratio="1:1" aria-pressed="false">
+              <strong>1:1</strong><small>Square Post</small>
+            </button>
+          </div>
+
+          <!-- Background Gallery -->
+          <div class="subhead-row">
+            <span class="subhead">Backgrounds</span>
+            <div class="filter-pills" role="group" aria-label="Filter backgrounds">
+              <button type="button" class="pill active" data-bg-filter="all">All (15)</button>
+              <button type="button" class="pill" data-bg-filter="photo">Scenic (7)</button>
+              <button type="button" class="pill" data-bg-filter="gradient">Geometric (8)</button>
+            </div>
+          </div>
+          <div class="themes" id="themes"></div>
+
+          <label class="upload" for="bgFile">
+            ＋ Upload your own background
+            <small>JPG, PNG or WebP · cropped to fill · never leaves your device</small>
+          </label>
+          <input class="file" id="bgFile" type="file" accept="image/jpeg,image/png,image/webp">
+
+          <div class="two slider-pair">
+            <div>
+              <div class="slider-label">
+                <label for="shade">Background shade</label>
+                <output id="shadeOut" for="shade">35%</output>
+              </div>
+              <input type="range" id="shade" min="0" max="85" value="35">
+            </div>
+            <div>
+              <div class="slider-label">
+                <label for="bgBlur">Background blur</label>
+                <output id="bgBlurOut" for="bgBlur">0px</output>
+              </div>
+              <input type="range" id="bgBlur" min="0" max="16" value="0">
+            </div>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="kenBurns" checked>
+            <span>Subtle slow zoom animation on background during video export</span>
+          </label>
+
+          <div class="divider"></div>
+
+          <!-- Arabic Typography Card -->
+          <div class="style-card">
+            <div class="style-card-head">
+              <h3>Arabic Verse Styling</h3>
+              <span class="contrast-badge" id="arabicContrast" hidden></span>
+            </div>
+
+            <label for="arabicFont">Arabic font</label>
+            <select id="arabicFont">
+              <option value="Amiri Quran">Amiri Quran (Classic Mushaf)</option>
+              <option value="Scheherazade New">Scheherazade New (Clear &amp; Balanced)</option>
+              <option value="Noto Naskh Arabic">Noto Naskh Arabic (Clean Modern)</option>
+              <option value="Lateef">Lateef (Soft Calligraphic)</option>
+            </select>
+
+            <div class="two slider-pair">
+              <div>
+                <div class="slider-label">
+                  <label for="arabicSize">Arabic font size</label>
+                  <output id="arabicSizeOut" for="arabicSize">68px</output>
+                </div>
+                <input type="range" id="arabicSize" min="36" max="112" value="68" step="1">
+              </div>
+              <div>
+                <div class="slider-label">
+                  <label for="arabicLineHeight">Line spacing</label>
+                  <output id="arabicLineHeightOut" for="arabicLineHeight">2.0×</output>
+                </div>
+                <input type="range" id="arabicLineHeight" min="1.4" max="2.8" value="2.0" step="0.05">
+              </div>
+            </div>
+
+            <div class="color-row">
+              <label for="arabicColor">Arabic font color</label>
+              <div class="color-input-group">
+                <input type="color" id="arabicColor" value="#fffdf4">
+                <input type="text" id="arabicColorHex" value="#fffdf4" maxlength="7" aria-label="Arabic font color hex code" spellcheck="false">
+              </div>
+            </div>
+            <div class="swatches" id="arabicSwatches" aria-label="Arabic color presets"></div>
+          </div>
+
+          <!-- Translation Typography Card -->
+          <div class="style-card">
+            <div class="style-card-head">
+              <h3>Translation Styling</h3>
+              <span class="contrast-badge" id="translationContrast" hidden></span>
+            </div>
+
+            <label class="check compact-check">
+              <input type="checkbox" id="showTranslation" checked>
+              <span>Show translation on video</span>
+            </label>
+
+            <label for="translationFont">Translation font</label>
+            <select id="translationFont">
+              <option value="DM Sans">DM Sans (Modern Clean)</option>
+              <option value="Inter">Inter (Crisp Neutral)</option>
+              <option value="Lora">Lora (Warm Editorial Serif)</option>
+              <option value="Playfair Display">Playfair Display (Elegant Serif)</option>
+              <option value="Noto Naskh Arabic">Noto Naskh Arabic (Urdu / Arabic)</option>
+              <option value="Noto Nastaliq Urdu">Noto Nastaliq Urdu (Traditional Urdu)</option>
+            </select>
+
+            <div class="two slider-pair">
+              <div>
+                <div class="slider-label">
+                  <label for="translationSize">Translation font size</label>
+                  <output id="translationSizeOut" for="translationSize">36px</output>
+                </div>
+                <input type="range" id="translationSize" min="20" max="64" value="36" step="1">
+              </div>
+              <div>
+                <div class="slider-label">
+                  <label for="translationLineHeight">Line spacing</label>
+                  <output id="translationLineHeightOut" for="translationLineHeight">1.55×</output>
+                </div>
+                <input type="range" id="translationLineHeight" min="1.2" max="2.2" value="1.55" step="0.05">
+              </div>
+            </div>
+
+            <div class="color-row">
+              <label for="translationColor">Translation font color</label>
+              <div class="color-input-group">
+                <input type="color" id="translationColor" value="#eceee4">
+                <input type="text" id="translationColorHex" value="#eceee4" maxlength="7" aria-label="Translation font color hex code" spellcheck="false">
+              </div>
+            </div>
+            <div class="swatches" id="translationSwatches" aria-label="Translation color presets"></div>
+          </div>
+
+          <!-- Accent, Layout & Effects -->
+          <div class="style-card">
+            <h3>Accent, Layout &amp; Readability</h3>
+
+            <div class="color-row">
+              <label for="accentColor">Accent &amp; reference color</label>
+              <div class="color-input-group">
+                <input type="color" id="accentColor" value="#dfca8c">
+                <input type="text" id="accentColorHex" value="#dfca8c" maxlength="7" aria-label="Accent color hex code" spellcheck="false">
+              </div>
+            </div>
+            <div class="swatches" id="accentSwatches" aria-label="Accent color presets"></div>
+
+            <div class="two slider-pair">
+              <div>
+                <div class="slider-label">
+                  <label for="shadowStrength">Text shadow</label>
+                  <output id="shadowStrengthOut" for="shadowStrength">10px</output>
+                </div>
+                <input type="range" id="shadowStrength" min="0" max="28" value="10" step="1">
+              </div>
+              <div>
+                <div class="slider-label">
+                  <label for="verticalOffset">Vertical position</label>
+                  <output id="verticalOffsetOut" for="verticalOffset">0</output>
+                </div>
+                <input type="range" id="verticalOffset" min="-200" max="200" value="0" step="5">
+              </div>
+            </div>
+
+            <label class="check">
+              <input type="checkbox" id="textCard">
+              <span>Add soft dark glass card behind text (great for bright photos)</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="showOrnament" checked>
+              <span>Show decorative ۞ divider above verse</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="showReference" checked>
+              <span>Show surah name &amp; verse reference</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="showVisualizer" checked>
+              <span>Show subtle audio waveform visualizer while reciting</span>
+            </label>
+
+            <label for="channel">Channel handle <span>optional</span></label>
+            <input id="channel" placeholder="@yourchannel" maxlength="40">
+          </div>
+
+          <button class="primary full" type="button" data-next="audio">Next: copyright-safe audio &amp; export →</button>
+        </div>
+
+        <!-- TAB 3: AUDIO & EXPORT -->
+        <div class="panel" id="audio" hidden>
+          <h2>Copyright-safe recitation</h2>
+          <p class="muted">We removed heavily Content-ID-claimed reciters (like Alafasy &amp; As-Sudais) so your uploads stay safer on YouTube.</p>
+
+          <div class="safety-banner" id="safetyBanner">
+            <span class="safety-icon" id="safetyIcon" aria-hidden="true">✓</span>
+            <div id="safetyText"></div>
+          </div>
+
+          <div id="micPermission" class="microphone-consent" hidden>
+            <label class="check">
+              <input type="checkbox" id="micConsent" autocomplete="off">
+              <span>I allow Ayah Studio to use my microphone for recordings in this session.</span>
+            </label>
+            <p>Your browser will also ask for permission. Audio stays on your device and the microphone stops after each take.</p>
+          </div>
+
+          <label for="reciter">Audio source / reciter</label>
+          <select id="reciter">
+            <optgroup label="★ CC0 1.0 Public Domain (Zero Claim Risk · 22 Surahs)">
+              <option value="cc0.sadaqah">Copyright Free Sadaqah · Full Surah (CC0 1.0)</option>
+            </optgroup>
+            <optgroup label="● Your Own Audio (100% Guaranteed Yours)">
+              <option value="custom">Record or upload each ayah</option>
+              <option value="upload">Upload one audio track for the passage</option>
+            </optgroup>
+            <optgroup label="○ Classic Archive &amp; Educational (Low Risk · All 114 Surahs)">
+              <option value="ar.husary" selected>Mahmoud Khalil Al-Husary · Murattal (Classic Archive)</option>
+              <option value="ar.husarymujawwad">Mahmoud Khalil Al-Husary · Mujawwad (Classic Archive)</option>
+              <option value="ar.husarymuallim">Mahmoud Khalil Al-Husary · Muallim (Teaching)</option>
+              <option value="ar.minshawi">Mohamed Siddiq El-Minshawi · Murattal (Classic Archive)</option>
+              <option value="ar.minshawimujawwad">Mohamed Siddiq El-Minshawi · Mujawwad (Classic Archive)</option>
+              <option value="ar.abdulbasit">Abdul Basit 'Abd us-Samad · Murattal (Classic Archive)</option>
+              <option value="ar.abdulbasitmujawwad">Abdul Basit 'Abd us-Samad · Mujawwad (Classic Archive)</option>
+              <option value="ar.abdulbasitclassic">Abdul Basit · QuranExplorer Classic Archive</option>
+              <option value="ar.aymansowaid">Ayman Sowaid · Educational Tajweed</option>
+              <option value="ar.ayyoub">Muhammad Ayyoub · Classic Murattal</option>
+              <option value="ar.akhdar">Ibrahim Al-Akhdar · Classic Murattal</option>
+              <option value="ar.basfar">Abdullah Basfar · Classic Murattal</option>
+            </optgroup>
+            <optgroup label="◌ Silent Video">
+              <option value="none">No audio · silent video (add audio in editor/YouTube)</option>
+            </optgroup>
+          </select>
+
+          <div id="cc0Notice" class="cc0-panel" hidden>
+            <p id="cc0StatusText"></p>
+            <div class="cc0-chips" id="cc0SurahChips"></div>
+          </div>
+
+          <div id="uploadAudio" hidden>
+            <label class="upload" for="audioFile">
+              ＋ Upload recitation
+              <small>MP3, M4A, WAV or FLAC · selected verses only</small>
+            </label>
+            <input class="file" id="audioFile" type="file" accept="audio/*">
+            <p class="small muted" id="audioName">Verses share the duration equally by default. Adjust each verse’s seconds below.</p>
+          </div>
+
+          <div id="arabicClips" hidden></div>
+          <div id="timings"></div>
+
+          <div class="divider"></div>
+
+          <h3>Spoken translation <span class="optional-tag">optional</span></h3>
+          <p class="muted small">Plays right after each Arabic verse while keeping the same slide visible.</p>
+          <label for="narration">Translation audio</label>
+          <select id="narration">
+            <option value="none">No spoken translation (recommended for lowest claim risk)</option>
+            <option value="upload">Record or upload each translation (100% copyright-free)</option>
+            <option value="en.walk">English · Ibrahim Walk (verify reuse rights)</option>
+            <option value="ur.khan">Urdu · Shamshad Ali Khan (verify reuse rights)</option>
+          </select>
+          <div id="narrationUploads" hidden></div>
+          <p class="source" id="narrationHint" hidden></p>
+
+          <div class="export-card">
+            <span class="eyebrow">READY TO PUBLISH</span>
+            <h3>Export your video</h3>
+            <p id="exportMeta">1080 × 1920 · 30fps · no watermark<br>MP4 when supported by your browser; WebM otherwise.</p>
+            <label class="check">
+              <input id="review" type="checkbox">
+              <span>I have reviewed the verses, styling, and audio.</span>
+            </label>
+            <button class="primary full" id="export" type="button">↓ &nbsp; Download video</button>
+            <button class="outline full" id="png" type="button">↓ &nbsp; Download current verse as PNG</button>
+            <button class="text-button full" id="copyDesc" type="button">⧉ Copy ready-to-use YouTube description &amp; credits</button>
+            <div id="exportProgress" hidden>
+              <progress max="100" value="0"></progress>
+              <span></span>
+              <button class="text-button" id="cancel" type="button">Cancel export</button>
+            </div>
+          </div>
+
+          <div class="draft-actions">
+            <button class="quiet" id="save" type="button">Save draft</button>
+            <button class="quiet" id="draftExport" type="button">Download project</button>
+            <label class="quiet" for="draftFile">Open project</label>
+            <input class="file" id="draftFile" type="file" accept="application/json">
+          </div>
+          <p class="small muted">Drafts save in this browser. Project files keep your colors, fonts, and uploaded backgrounds. Re-add recorded/uploaded audio when reopening a saved project.</p>
+        </div>
+      </section>
+
+      <aside class="preview-area" id="previewArea" aria-label="Video preview">
+        <button class="mobile-close quiet" id="closeMobilePreview" type="button" aria-label="Close preview">Close preview ✕</button>
+        <div class="preview-top">
+          <span><i aria-hidden="true"></i> LIVE PREVIEW</span>
+          <button class="quiet" id="guides" type="button" aria-pressed="false">Safe areas</button>
+        </div>
+        <div class="phone" id="phoneFrame" data-ratio="9:16">
+          <canvas id="canvas" width="1080" height="1920" aria-label="Video preview canvas"></canvas>
+          <div class="safe-guide" hidden><span>Keep clear for Shorts / Reels UI</span></div>
+        </div>
+        <div class="player">
+          <button id="play" type="button" aria-label="Play preview">▶</button>
+          <div class="track"><div id="playProgress"></div></div>
+          <span id="time">00:00</span>
+          <span id="slideCount">1 / 2</span>
+        </div>
+        <p class="preview-note">A small reminder. A lasting impact.</p>
+        <div class="preview-foot">
+          <span id="footDims">1080 × 1920</span> <span>·</span> <span id="footLabel">Vertical 9:16</span> <span>·</span> <span>No watermark</span>
+        </div>
+      </aside>
+    </div>
+
+    <div id="status" role="status" aria-live="polite">Ready to create your Quran video.</div>
+
+    <footer>
+      <span>Ayah Studio · Copyright-Safe Edition</span>
+      <div class="footer-links">
+        <a href="https://alquran.cloud/api" target="_blank" rel="noopener">Al Quran Cloud</a> ·
+        <a href="https://copyright-free-sadaqah.github.io/" target="_blank" rel="noopener">CC0 Sadaqah Audio</a> ·
+        <a href="https://everyayah.com/" target="_blank" rel="noopener">EveryAyah Archive</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="mobile-toolbar" aria-label="Mobile editor controls">
+    <button id="mobilePreview" type="button" aria-controls="previewArea" aria-expanded="false">▯ &nbsp; Preview</button>
+    <button id="mobileNext" type="button">Next: design</button>
+  </div>
+
+  <dialog id="helpDialog">
+    <button class="quiet close" id="closeHelp" type="button">Close ✕</button>
+    <div class="eyebrow">HOW IT WORKS &amp; COPYRIGHT GUIDE</div>
+    <h2>Create &amp; publish with confidence.</h2>
+    <ol>
+      <li>Choose a Surah and 1–10 consecutive verses (or click <strong>Load full surah</strong> for short Surahs).</li>
+      <li>Open <strong>Design &amp; Fonts</strong> to pick from 7 original copyright-free scenic images, 8 geometric themes, or upload your own photo. Adjust Arabic &amp; translation fonts, sizes, line spacing, and colors independently.</li>
+      <li>Open <strong>Audio &amp; Export</strong>. Mainstream reciters like Alafasy and As-Sudais are excluded because commercial labels claim them on YouTube Content ID.
+        <ul>
+          <li><strong>Safest (Zero Claim Risk):</strong> Choose <em>Copyright Free Sadaqah (CC0 1.0)</em> for 22 supported Surahs, or record/upload your own voice.</li>
+          <li><strong>Low Risk (All 114 Surahs):</strong> Choose classic archival reciters (Al-Husary, El-Minshawi, Abdul Basit) or educational recordings (Ayman Sowaid). Note: no third-party audio can be 100% immune to false automated Content ID matches, so CC0 1.0 or your own voice is always the strongest guarantee.</li>
+        </ul>
+      </li>
+      <li>Listen to the preview, confirm your review box, and click <strong>Download video</strong>. Keep this tab open during rendering.</li>
+      <li>Copy the generated YouTube description to include clean Surah/Ayah details and optional CC0 attribution.</li>
+    </ol>
+    <p class="small">Tip: All 7 built-in scenic backgrounds are original generated artwork stored locally inside this app—so they never trigger stock-photo claims or canvas export errors.</p>
+  </dialog>
+
+  <script src="timeline.js"></script>
+  <script src="recorder.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
