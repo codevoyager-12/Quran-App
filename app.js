@@ -154,6 +154,11 @@ let narrationCache = new Map();
 let run = null;
 let currentAnalyser = null;
 let analyserData = null;
+let bgCacheCanvas = null;
+let bgCacheKey = '';
+let bgCacheVersion = 0;
+let layoutCache = null;
+let layoutCacheKey = '';
 
 /* ── Font Loading Helpers (Forces Arabic unicode-range Download!) ───────── */
 async function ensureFontLoaded(fontName, meta, sampleText = '') {
@@ -643,6 +648,7 @@ $('bgFile').onchange = async (e) => {
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
     state.background = c.toDataURL('image/jpeg', 0.86);
     bgImage = await loadImage(state.background);
+    bgCacheVersion++;
     renderThemes();
     dirty();
     status('Custom background uploaded! Adjust Shade or Blur for clean readability.');
@@ -993,6 +999,68 @@ function computeTextLayout(v, w, h, ratioSpec) {
   return { a, t, arWeight: arMeta.weight, trWeight: trMeta.weight, arFontFamily, trFontFamily, arLines, trLines, total, isUrdu, maxWidth };
 }
 
+function getOrBuildBackgroundCanvas(w, h, theme, activeImg) {
+  const key = `${w}x${h}|${state.background ? 'custom:' + bgCacheVersion : theme.id}|${state.bgBlur}`;
+  if (bgCacheCanvas && bgCacheKey === key) return bgCacheCanvas;
+
+  const off = document.createElement('canvas');
+  off.width = w;
+  off.height = h;
+  const octx = off.getContext('2d');
+
+  octx.save();
+  if (state.bgBlur > 0) octx.filter = `blur(${state.bgBlur}px)`;
+  const blurPad = state.bgBlur > 0 ? 1.06 : 1;
+  if (activeImg) {
+    const scale = Math.max(w / activeImg.width, h / activeImg.height) * blurPad;
+    const dw = activeImg.width * scale;
+    const dh = activeImg.height * scale;
+    octx.drawImage(activeImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
+  } else {
+    // Draw geometric gradient & star pattern onto offscreen canvas once
+    const gradient = octx.createLinearGradient(0, 0, w, h);
+    gradient.addColorStop(0, theme.colors[0]);
+    gradient.addColorStop(1, theme.colors[1]);
+    octx.fillStyle = gradient;
+    octx.fillRect(0, 0, w, h);
+
+    octx.save();
+    octx.strokeStyle = theme.accent;
+    octx.globalAlpha = theme.light ? 0.14 : 0.08;
+    octx.lineWidth = 2;
+    const stepX = 200;
+    const stepY = 230;
+    for (let row = -1; row < Math.ceil(h / stepY) + 2; row++) {
+      for (let col = -1; col < Math.ceil(w / stepX) + 2; col++) {
+        const cx = col * stepX + (row % 2) * (stepX / 2);
+        const cy = row * stepY;
+        octx.beginPath();
+        for (let p = 0; p < 16; p++) {
+          const angle = (p * Math.PI) / 8;
+          const rad = p % 2 ? 52 : 88;
+          const px = cx + Math.cos(angle) * rad;
+          const py = cy + Math.sin(angle) * rad;
+          p ? octx.lineTo(px, py) : octx.moveTo(px, py);
+        }
+        octx.closePath();
+        octx.stroke();
+      }
+    }
+    octx.restore();
+
+    const glow = octx.createRadialGradient(w * 0.35, 0, 20, w * 0.35, 0, Math.max(w, h) * 0.85);
+    glow.addColorStop(0, theme.light ? 'rgba(255,255,255,0.28)' : 'rgba(221,201,138,0.12)');
+    glow.addColorStop(1, 'rgba(0,0,0,0)');
+    octx.fillStyle = glow;
+    octx.fillRect(0, 0, w, h);
+  }
+  octx.restore();
+
+  bgCacheCanvas = off;
+  bgCacheKey = key;
+  return off;
+}
+
 function draw(progress = 0) {
   const v = state.verses[selected];
   if (!v) return;
@@ -1011,14 +1079,16 @@ function draw(progress = 0) {
 
   ctx.clearRect(0, 0, w, h);
 
-  // 1. Background layer
+  // 1. Background layer (cached offscreen so export frames stay fast & frame-locked)
   const activeImg = state.background ? bgImage : photoCache.get(theme.id);
-  ctx.save();
-  if (state.bgBlur > 0) ctx.filter = `blur(${state.bgBlur}px)`;
-  const blurPadZoom = state.bgBlur > 0 ? zoom * 1.06 : zoom;
-  if (activeImg) drawCoverImage(activeImg, w, h, blurPadZoom);
-  else drawGeometricPattern(w, h, theme);
-  ctx.restore();
+  const bgCanvas = getOrBuildBackgroundCanvas(w, h, theme, activeImg);
+  if (zoom === 1) {
+    ctx.drawImage(bgCanvas, 0, 0, w, h);
+  } else {
+    const dw = w * zoom;
+    const dh = h * zoom;
+    ctx.drawImage(bgCanvas, (w - dw) / 2, (h - dh) / 2, dw, dh);
+  }
 
   // 2. Shade overlay & subtle vignette
   if (state.shade > 0) {
@@ -1033,8 +1103,16 @@ function draw(progress = 0) {
     ctx.fillRect(0, 0, w, h);
   }
 
-  // 3. Layout calculation
-  const l = computeTextLayout(v, w, h, ratioSpec);
+  // 3. Layout calculation (cached per verse + typography state for smooth 30fps export)
+  const lKey = `${w}x${h}|${selected}|${v.arabic}|${v.meaning}|${state.arabicFont}|${state.arabicSize}|${state.arabicLineHeight}|${state.translationFont}|${state.translationSize}|${state.translationLineHeight}|${state.showTranslation}|${state.translation}`;
+  let l;
+  if (layoutCache && layoutCacheKey === lKey) {
+    l = layoutCache;
+  } else {
+    l = computeTextLayout(v, w, h, ratioSpec);
+    layoutCache = l;
+    layoutCacheKey = lKey;
+  }
   const blockCenterY = h * (state.ratio === '9:16' ? 0.45 : 0.47) + state.verticalOffset * (h / 1920);
   const topY = blockCenterY - l.total / 2;
 
@@ -1187,7 +1265,7 @@ async function prepareArabic() {
     buffers.push(await fetchEveryAyahBuffer(state.reciter, verse));
   }
   audioKey = key;
-  loadedAudio = { buffers, durations: buffers.map((b) => b.duration + 0.45) };
+  loadedAudio = { buffers, durations: buffers.map((b) => b.duration) };
   return loadedAudio;
 }
 
@@ -1235,6 +1313,7 @@ function stop() {
   const r = run;
   run = null;
   cancelAnimationFrame(r.raf);
+  clearInterval(r.timer);
   r.sources.forEach((s) => {
     try {
       s.stop();
@@ -1256,6 +1335,25 @@ function stop() {
   renderVerseTabs();
   editUI();
   draw(0);
+}
+
+function getSlideIndexAt(slides, elapsed) {
+  for (let i = 0; i < slides.length; i++) {
+    if (elapsed < slides[i].end) return i;
+  }
+  return Math.max(0, slides.length - 1);
+}
+
+function getPhaseLabel(slide, elapsed) {
+  if (!slide) return '';
+  const ayahNum = state.verses[slide.verse]?.ayah ?? slide.verse + 1;
+  if (slide.translationStart !== null && elapsed >= slide.translationStart && elapsed < slide.translationEnd) {
+    return `Ayah ${ayahNum} · Translation`;
+  }
+  if (slide.arabicStart !== null && elapsed >= slide.arabicStart && elapsed < slide.arabicEnd) {
+    return `Ayah ${ayahNum} · Arabic`;
+  }
+  return `Ayah ${ayahNum}`;
 }
 
 async function play(exporting = false) {
@@ -1283,11 +1381,12 @@ async function play(exporting = false) {
     const ac = getContext();
     await ac.resume();
     const audio = await prepareAudio();
-    const total = audio.durations.reduce((a, b) => a + b, 0);
+    const total = audio.total ?? audio.durations.reduce((a, b) => a + b, 0);
+    const slides = audio.slides;
     if (total > 300) throw Error(`This video is ${Math.ceil(total)}s. Keep it under 5 minutes for browser export.`);
     if (total < 0.5) throw Error('Duration must be at least 0.5 seconds.');
 
-    const r = { sources: [], raf: 0, recorder: null, stream: null, cancelled: false };
+    const r = { sources: [], raf: 0, timer: 0, recorder: null, stream: null, cancelled: false, lastPhase: '' };
     run = r;
 
     const analyser = ac.createAnalyser();
@@ -1299,6 +1398,12 @@ async function play(exporting = false) {
     const dest = exporting ? ac.createMediaStreamDestination() : null;
     if (dest) analyser.connect(dest);
     else analyser.connect(ac.destination);
+
+    // Warm up slide 0 and cached offscreen background before starting capture
+    selected = 0;
+    renderVerseTabs();
+    editUI();
+    draw(0);
 
     let chunks = [];
     let mime = '';
@@ -1312,8 +1417,6 @@ async function play(exporting = false) {
       ].find((m) => MediaRecorder.isTypeSupported(m));
       if (!mime) throw Error('No supported video encoder found. Use Chrome or Edge.');
 
-      selected = 0;
-      draw(0);
       const stream = canvas.captureStream(30);
       if (audio.events.length) {
         dest.stream.getAudioTracks().forEach((t) => stream.addTrack(t));
@@ -1340,7 +1443,24 @@ async function play(exporting = false) {
       $('exportProgress').hidden = false;
     }
 
-    const startTime = ac.currentTime + 0.15;
+    // Minimal startup offset so frame 0 and audio t=0 stay tightly locked
+    const startTime = ac.currentTime + (exporting ? 0.04 : 0.08);
+    // During preview, compensate for speaker/headphone output latency so visual transitions match what you hear
+    const outputDelay = exporting ? 0 : Math.min(0.25, (ac.outputLatency || 0) + (ac.baseLatency || 0));
+
+    // Feed a continuous zero-amplitude carrier into the export stream so WebM/MP4 muxers
+    // do not trim leading silence or shift audio PTS ahead of video frames
+    if (exporting && audio.events.length) {
+      const silence = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+      const carrier = ac.createBufferSource();
+      carrier.buffer = silence;
+      carrier.loop = true;
+      carrier.connect(dest);
+      carrier.start(startTime);
+      carrier.stop(startTime + total + 0.05);
+      r.sources.push(carrier);
+    }
+
     audio.events.forEach((ev) => {
       const src = ac.createBufferSource();
       src.buffer = ev.buffer;
@@ -1354,25 +1474,50 @@ async function play(exporting = false) {
     $('play').setAttribute('aria-label', 'Stop preview');
     status(exporting ? 'Exporting video… Keep this tab open until complete.' : 'Playing preview…');
 
-    function frame() {
+    function finish() {
       if (run !== r) return;
-      const elapsed = Math.max(0, ac.currentTime - startTime);
-      const progress = Math.min(1, elapsed / total);
-      let sum = 0;
-      let idx = 0;
-      for (let i = 0; i < audio.durations.length; i++) {
-        sum += audio.durations[i];
-        if (elapsed < sum) {
-          idx = i;
-          break;
-        }
-        idx = i;
+      run = null;
+      cancelAnimationFrame(r.raf);
+      clearInterval(r.timer);
+      r.sources.forEach((s) => {
+        try {
+          s.stop();
+        } catch {}
+      });
+      if (r.recorder && r.recorder.state !== 'inactive') {
+        r.recorder.stop();
       }
+      r.stream?.getTracks().forEach((t) => t.stop());
+      currentAnalyser = null;
+      analyserData = null;
+      lock(false);
+      $('exportProgress').hidden = true;
+      $('play').textContent = '▶';
+      $('play').setAttribute('aria-label', 'Play preview');
+      if (!exporting) status('Preview complete. Ready to export when you are!');
+      draw(0);
+    }
+
+    function stepFrame() {
+      if (run !== r) return;
+      const elapsed = Math.max(0, ac.currentTime - startTime - outputDelay);
+      const progress = Math.min(1, elapsed / total);
+      const idx = getSlideIndexAt(slides, elapsed);
+
       if (idx !== selected) {
         selected = idx;
         renderVerseTabs();
         editUI();
       }
+
+      if (!exporting) {
+        const phase = getPhaseLabel(slides[idx], elapsed);
+        if (phase && phase !== r.lastPhase) {
+          r.lastPhase = phase;
+          status(`Playing · ${phase}`);
+        }
+      }
+
       draw(progress);
       $('playProgress').style.width = (progress * 100).toFixed(1) + '%';
       $('time').textContent = timeLabel(elapsed);
@@ -1381,28 +1526,21 @@ async function play(exporting = false) {
         $('exportProgress').querySelector('span').textContent =
           `${Math.floor(progress * 100)}% · ${timeLabel(total - elapsed)} left`;
       }
+
       if (elapsed >= total) {
-        run = null;
-        r.sources.forEach((s) => {
-          try {
-            s.stop();
-          } catch {}
-        });
-        if (r.recorder) r.recorder.stop();
-        r.stream?.getTracks().forEach((t) => t.stop());
-        currentAnalyser = null;
-        analyserData = null;
-        lock(false);
-        $('exportProgress').hidden = true;
-        $('play').textContent = '▶';
-        $('play').setAttribute('aria-label', 'Play preview');
-        if (!exporting) status('Preview complete. Ready to export when you are!');
-        draw(0);
-        return;
+        finish();
       }
-      r.raf = requestAnimationFrame(frame);
     }
-    frame();
+
+    function rafLoop() {
+      if (run !== r) return;
+      stepFrame();
+      if (run === r) r.raf = requestAnimationFrame(rafLoop);
+    }
+
+    // Backup timer ensures slide transitions still fire immediately if rAF is throttled during export
+    r.timer = setInterval(stepFrame, 20);
+    rafLoop();
   } catch (err) {
     stop();
     lock(false);
@@ -1505,6 +1643,7 @@ async function restoreDraft(s) {
   }
   if (state.background && /^data:image\/(jpeg|png|webp);base64,/.test(state.background)) {
     bgImage = await loadImage(state.background);
+    bgCacheVersion++;
   } else {
     state.background = null;
     bgImage = null;
